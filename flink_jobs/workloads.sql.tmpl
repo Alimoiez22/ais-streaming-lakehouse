@@ -1,0 +1,101 @@
+-- Flink SQL job: W1, W2 and W3 in one statement set, reading one Kafka topic.
+-- Dollar-brace placeholders are filled in by `aisbench render` from config/experiments.yaml.
+-- The same logic, with the same constants, is in spark_jobs/workloads.py.
+
+SET 'execution.runtime-mode' = 'streaming';
+SET 'pipeline.name' = '${run_id}';
+SET 'parallelism.default' = '${parallelism}';
+SET 'execution.checkpointing.interval' = '${commit_interval_s} s';
+SET 'execution.checkpointing.mode' = 'EXACTLY_ONCE';
+SET 'table.exec.source.idle-timeout' = '${idle_timeout_s} s';
+SET 'table.local-time-zone' = 'UTC';
+
+CREATE TABLE ais_raw (
+    msg_id      BIGINT,
+    source_row  BIGINT,
+    mmsi        BIGINT,
+    event_ms    BIGINT,
+    mobile_type STRING,
+    lat         DOUBLE,
+    lon         DOUBLE,
+    sog         DOUBLE,
+    cog         DOUBLE,
+    event_time AS TO_TIMESTAMP_LTZ(event_ms, 3),
+    WATERMARK FOR event_time AS event_time - ${watermark_interval}
+) WITH (
+    'connector' = 'kafka',
+    'topic' = '${topic}',
+    'properties.bootstrap.servers' = '${bootstrap}',
+    'properties.group.id' = '${run_id}',
+    'scan.startup.mode' = 'earliest-offset',
+    'format' = 'json',
+    'json.ignore-parse-errors' = 'false'
+);
+
+-- Validity rules (Project 1, rules 2 to 4). The end-of-input marker has MMSI 0 and fails them.
+CREATE TEMPORARY VIEW ais_valid AS
+SELECT msg_id, source_row, mmsi, event_ms, lat, lon, sog, cog, event_time
+FROM ais_raw
+WHERE mobile_type IN (${mobile_types})
+  AND mmsi BETWEEN ${mmsi_min} AND ${mmsi_max}
+  AND lat BETWEEN ${lat_min} AND ${lat_max}
+  AND lon BETWEEN ${lon_min} AND ${lon_max};
+
+CREATE TABLE w1_sink (
+    mmsi BIGINT, event_ms BIGINT, msg_id BIGINT, source_row BIGINT,
+    lat DOUBLE, lon DOUBLE, sog DOUBLE, cog DOUBLE, hr INT
+) PARTITIONED BY (hr) WITH (
+    'connector' = 'filesystem', 'path' = 'file://${out_dir}/w1', 'format' = 'parquet',
+    'parquet.compression' = 'SNAPPY'
+);
+
+CREATE TABLE w2_sink (
+    mmsi BIGINT, win_start_ms BIGINT, n_msgs BIGINT, sum_sog DOUBLE, max_sog DOUBLE, hr INT
+) PARTITIONED BY (hr) WITH (
+    'connector' = 'filesystem', 'path' = 'file://${out_dir}/w2', 'format' = 'parquet',
+    'parquet.compression' = 'SNAPPY'
+);
+
+CREATE TABLE w3_sink (
+    mmsi BIGINT, session_start_ms BIGINT, session_end_ms BIGINT, n_msgs BIGINT, hr INT
+) PARTITIONED BY (hr) WITH (
+    'connector' = 'filesystem', 'path' = 'file://${out_dir}/w3', 'format' = 'parquet',
+    'parquet.compression' = 'SNAPPY'
+);
+
+EXECUTE STATEMENT SET
+BEGIN
+
+-- W1 clean + dedupe: inside each ${dedupe_window_s}-second window keep, per vessel and event
+-- time, the copy with the smallest msg_id.
+INSERT INTO w1_sink
+SELECT mmsi, event_ms, msg_id, source_row, lat, lon, sog, cog,
+       CAST(MOD(event_ms / 3600000, 24) AS INT) AS hr
+FROM (
+    SELECT *, ROW_NUMBER() OVER (
+                  PARTITION BY window_start, window_end, mmsi, event_ms ORDER BY msg_id ASC) AS rn
+    FROM TABLE(TUMBLE(TABLE ais_valid, DESCRIPTOR(event_time), ${dedupe_window_interval}))
+)
+WHERE rn <= 1;
+
+-- W2 per-vessel tumbling windows of ${tumble_window_s} seconds.
+INSERT INTO w2_sink
+SELECT mmsi,
+       MIN(event_ms) / ${tumble_window_ms} * ${tumble_window_ms} AS win_start_ms,
+       COUNT(*) AS n_msgs, SUM(sog) AS sum_sog, MAX(sog) AS max_sog,
+       CAST(MOD(MIN(event_ms) / 3600000, 24) AS INT) AS hr
+FROM TABLE(TUMBLE(TABLE ais_valid, DESCRIPTOR(event_time), ${tumble_window_interval}))
+GROUP BY mmsi, window_start, window_end;
+
+-- W3 trips: session windows per vessel, closed by a gap of ${session_gap_s} seconds.
+INSERT INTO w3_sink
+SELECT mmsi,
+       MIN(event_ms) AS session_start_ms,
+       MAX(event_ms) + ${session_gap_ms} AS session_end_ms,
+       COUNT(*) AS n_msgs,
+       CAST(MOD(MIN(event_ms) / 3600000, 24) AS INT) AS hr
+FROM TABLE(SESSION(TABLE ais_valid PARTITION BY mmsi, DESCRIPTOR(event_time),
+                   ${session_gap_interval}))
+GROUP BY mmsi, window_start, window_end;
+
+END;

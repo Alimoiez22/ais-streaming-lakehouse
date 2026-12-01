@@ -1,0 +1,15 @@
+{
+  "topic": "smoke3",
+  "stream": "smoke.parquet",
+  "speed": 20.0,
+  "messages": 229641,
+  "start_wall_epoch_s": 1796164624.9807475,
+  "scheduled_length_s": 59.9982,
+  "replay_length_s": 59.99850642899992,
+  "flush_sent_at_s": 60.03616299700002,
+  "mean_rate_msgs_per_s": 3827.4452760211443,
+  "producer_lag_p50_s": 0.00038029600002431607,
+  "producer_lag_p99_s": 0.0182609079099802,
+  "producer_lag_max_s": 0.13810053999996086,
+  "delivery_errors": 0
+}
