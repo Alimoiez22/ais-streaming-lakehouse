@@ -191,7 +191,7 @@ def resources(runs: list[dict[str, Any]]) -> None:
     if not main:
         return
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0))
-    for ax, key, title, limit in ((axes[0], "engine_cpu_mean_percent", "CPU, mean (% of one core)", 250),
+    for ax, key, title, limit in ((axes[0], "engine_cpu_mean_percent", "CPU, mean (% of a core)", 250),
                                   (axes[1], "engine_mem_max_mib", "Memory, maximum (MiB)", 3072)):
         for k, engine in enumerate(("flink", "spark")):
             vals = sorted(float(r[key]) for r in main if r["engine"] == engine)
