@@ -1,0 +1,117 @@
+# One Kafka broker (KRaft), one stream engine at a time, and a tools container.
+#
+# FAIRNESS (checked in code by `aisbench check-fairness`, the runner refuses to start otherwise):
+#   Flink  = jobmanager (0.5 CPU, 1024 MB) + taskmanager (2.0 CPU, 2048 MB)
+#   Spark  = one container, driver + executor in local[2] mode (2.5 CPU, 3072 MB)
+#   Both get 2.5 CPUs and 3072 MB in total, parallelism 2, and read a 2-partition topic.
+# The two engines are in separate profiles and never run at the same time.
+
+name: ais-stream
+
+x-lake: &lake
+  - lake:/lake
+  - ./flink_jobs:/jobs/flink:ro
+  - ./spark_jobs:/jobs/spark:ro
+
+services:
+  kafka:
+    image: apache/kafka:4.4.0@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f
+    container_name: ais-kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_DELETE_TOPIC_ENABLE: "true"
+      KAFKA_HEAP_OPTS: -Xms512m -Xmx512m
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1024M}
+
+  flink-jm:
+    build: docker/flink
+    image: ais-stream/flink:2.2.1
+    container_name: ais-flink-jm
+    profiles: [flink]
+    command: jobmanager
+    depends_on: {kafka: {condition: service_healthy}}
+    environment: &flinkenv
+      TZ: UTC
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jm
+        jobmanager.memory.process.size: 900m
+        taskmanager.memory.process.size: 1900m
+        taskmanager.numberOfTaskSlots: 2
+        parallelism.default: 2
+        state.backend.type: hashmap
+        execution.checkpointing.dir: file:///lake/_checkpoints/flink
+        restart-strategy.type: fixed-delay
+        restart-strategy.fixed-delay.attempts: 100
+        restart-strategy.fixed-delay.delay: 1 s
+        rest.address: flink-jm
+        table.local-time-zone: UTC
+    volumes: *lake
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 1024M}
+
+  flink-tm:
+    image: ais-stream/flink:2.2.1
+    container_name: ais-flink-tm
+    profiles: [flink]
+    command: taskmanager
+    depends_on: [flink-jm]
+    environment: *flinkenv
+    volumes: *lake
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 2048M}
+
+  spark:
+    build: docker/spark
+    image: ais-stream/spark:4.3.0
+    container_name: ais-spark
+    profiles: [spark]
+    command: ["sleep", "infinity"]
+    depends_on: {kafka: {condition: service_healthy}}
+    environment:
+      TZ: UTC
+    volumes: *lake
+    deploy:
+      resources:
+        limits: {cpus: "2.5", memory: 3072M}
+
+  tools:
+    build: {context: ., dockerfile: docker/tools/Dockerfile}
+    image: ais-stream/tools:local
+    container_name: ais-tools
+    command: ["sleep", "infinity"]
+    environment:
+      TZ: UTC
+    volumes:
+      - lake:/lake
+      - ./data:/data
+      - ./config:/app/config:ro
+      - ./src:/app/src:ro
+      - ./flink_jobs:/app/flink_jobs:ro
+      - ./experiments/results:/results
+      - ${AIS_INPUT_DIR:-./data/input}:/input:ro
+    deploy:
+      resources:
+        limits: {cpus: "1.5", memory: 1536M}
+
+volumes:
+  lake:

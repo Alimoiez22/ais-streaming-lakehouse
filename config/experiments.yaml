@@ -1,0 +1,72 @@
+# Experiment design. Every value here is read by the code; nothing is hard-coded elsewhere.
+# All choices are documented in docs/DECISIONS.md (ADR-005 onwards).
+
+input:
+  file: aisdk-2026-10-26.csv          # DMA daily file, pinned by checksum (ADR-002)
+  sha256_zip: b4fb3ecb2968b235054f2d810b119026973e311a33a50f6a958728a3d40a7e19
+  url_zip: http://aisdata.ais.dk/aisdk-2026-10-26.zip
+  day: "2026-10-26"
+  slice_start: "06:00:00"             # event-time slice replayed in every run (UTC)
+  slice_minutes: 120
+
+kafka:
+  bootstrap: kafka:9092
+  partitions: 2
+
+engine:
+  parallelism: 2                       # Flink default parallelism and Spark local[N], shuffle partitions
+  commit_interval_s: 5                 # Flink checkpoint interval = Spark trigger interval (wall clock)
+  idle_timeout_s: 10                   # Flink source idle timeout (RESEARCH.md, implication 7)
+
+workloads:
+  dedupe_window_s: 60                  # W1: one row per (mmsi, event time) inside a 1-minute window
+  tumble_window_s: 300                 # W2: 5-minute tumbling windows per vessel
+  session_gap_s: 1800                  # W3: trip = session per vessel, 30-minute gap (as Project 1)
+
+# Validity rules of W1, the streaming form of Project 1's rules 2 to 4.
+validity:
+  mobile_types: ["Class A", "Class B"]
+  mmsi_min: 200000000
+  mmsi_max: 799999999
+  lat_min: 53.0
+  lat_max: 59.0
+  lon_min: 2.0
+  lon_max: 17.0
+
+# Disorder injected by the replay. Delays are in EVENT-TIME seconds.
+# late_share: share of messages that get a delay; delay ~ Exponential(mean), capped at cap_s.
+disorder:
+  none:     {late_share: 0.00, mean_s: 0,   cap_s: 0,   dup_share: 0.00, dup_mean_s: 0}
+  moderate: {late_share: 0.10, mean_s: 30,  cap_s: 900, dup_share: 0.01, dup_mean_s: 30}
+  heavy:    {late_share: 0.30, mean_s: 120, cap_s: 900, dup_share: 0.01, dup_mean_s: 120}
+
+watermark_delay_s:                     # event-time seconds
+  small: 10
+  medium: 60
+  large: 300
+
+replay:
+  seed: 20261026
+  speed: 20                            # event-time seconds replayed per wall-clock second
+  flush_ahead_s: 10800                 # event time of the end-of-input marker, after the slice end
+
+# Runs. "main" crosses engine x disorder x watermark delay; all three workloads run in one job.
+# "rate" varies the replay speed at one disorder level. "failure" kills the engine once mid-run.
+matrix:
+  repetitions: 3
+  main:
+    engines: [flink, spark]
+    disorder: [none, moderate, heavy]
+    watermark: [small, medium, large]
+    speed: [20]
+  rate:
+    engines: [flink, spark]
+    disorder: [moderate]
+    watermark: [medium]
+    speed: [60, 180]
+  failure:
+    engines: [flink, spark]
+    disorder: [moderate]
+    watermark: [medium]
+    speed: [20]
+    kill_at_fraction: 0.5              # of the replay's wall-clock length

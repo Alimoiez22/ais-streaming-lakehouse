@@ -1,0 +1,6 @@
+.venv
+.git
+data
+experiments
+lakehouse
+docs
