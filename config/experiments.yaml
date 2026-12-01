@@ -64,6 +64,11 @@ matrix:
     disorder: [moderate]
     watermark: [medium]
     speed: [60, 180]
+  smoke:                               # `make demo`: the synthetic fixture, no DMA data needed
+    engines: [flink, spark]
+    disorder: [none, moderate]
+    watermark: [medium]
+    speed: [60]
   failure:
     engines: [flink, spark]
     disorder: [moderate]

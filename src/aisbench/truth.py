@@ -67,7 +67,7 @@ def create_truth(con: duckdb.DuckDBPyConnection, cfg: Config, stream_path: Path 
         CREATE OR REPLACE TABLE truth_w3 AS
         WITH marked AS (
             SELECT mmsi, event_ms, arrival_ms,
-                   CASE WHEN event_ms - lag(event_ms) OVER w >= {gap_ms} THEN 1 ELSE 0 END AS new_s
+                   CASE WHEN event_ms - lag(event_ms) OVER w > {gap_ms} THEN 1 ELSE 0 END AS new_s
             FROM valid
             WINDOW w AS (PARTITION BY mmsi ORDER BY event_ms)
         ),

@@ -28,6 +28,19 @@ def _stream(a: argparse.Namespace) -> int:
     return 0
 
 
+def _fixture(a: argparse.Namespace) -> int:
+    from aisbench.fixture import write_fixture
+    from aisbench.stream import write_stream
+
+    cfg = load_config(a.config)
+    out = Path(a.out_dir)
+    slice_path = write_fixture(cfg, out)
+    for name in cfg.raw["disorder"]:
+        m = write_stream(cfg, slice_path, out / "streams", name)
+        print(name, m["messages"], "messages")
+    return 0
+
+
 def _render(a: argparse.Namespace) -> int:
     from aisbench.render import job_params, write_job_files
 
@@ -76,6 +89,18 @@ def _fairness(a: argparse.Namespace) -> int:
     return 0 if not problems else 2
 
 
+def _aggregate(_a: argparse.Namespace) -> int:
+    from aisbench.aggregate import aggregate
+
+    return aggregate()
+
+
+def _figures(_a: argparse.Namespace) -> int:
+    from aisbench.plots import make_figures
+
+    return make_figures()
+
+
 def _run(a: argparse.Namespace) -> int:
     from aisbench.runner import main_run
 
@@ -97,6 +122,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out-dir", default="data/streams")
     p.add_argument("--disorder", action="append")
     p.set_defaults(fn=_stream)
+
+    p = sub.add_parser("fixture", help="write the synthetic fixture slice and its streams")
+    p.add_argument("--out-dir", default="data/fixture")
+    p.set_defaults(fn=_fixture)
 
     p = sub.add_parser("render", help="write the Flink SQL and the Spark parameters of a run")
     p.add_argument("--run-id", required=True)
@@ -142,6 +171,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reps", type=int, default=None)
     p.add_argument("--redo", action="store_true", help="rerun runs that already have results")
     p.set_defaults(fn=_run)
+    sub.add_parser("aggregate", help="collect all runs into CSV tables").set_defaults(fn=_aggregate)
+    sub.add_parser("figures", help="draw the figures from the tables").set_defaults(fn=_figures)
     return ap
 
 

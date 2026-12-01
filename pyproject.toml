@@ -35,7 +35,7 @@ build-backend = "hatchling.build"
 packages = ["src/aisbench"]
 
 [tool.ruff]
-line-length = 100
+line-length = 104
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -50,3 +50,6 @@ ignore_missing_imports = true
 testpaths = ["tests"]
 markers = ["integration: needs the Docker stack (deselected by default)"]
 addopts = "-m 'not integration'"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
