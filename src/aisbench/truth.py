@@ -46,9 +46,9 @@ def create_truth(con: duckdb.DuckDBPyConnection, cfg: Config, stream_path: Path 
         """
         CREATE OR REPLACE TABLE truth_w1 AS
         SELECT mmsi, event_ms, arg_min(msg_id, msg_id) AS msg_id,
-               arg_min(source_row, msg_id) AS source_row,
-               arg_min(lat, msg_id) AS lat, arg_min(lon, msg_id) AS lon,
-               arg_min(sog, msg_id) AS sog, arg_min(cog, msg_id) AS cog,
+               arg_min_null(source_row, msg_id) AS source_row,
+               arg_min_null(lat, msg_id) AS lat, arg_min_null(lon, msg_id) AS lon,
+               arg_min_null(sog, msg_id) AS sog, arg_min_null(cog, msg_id) AS cog,
                count(*) AS n_copies, max(arrival_ms) AS last_arrival_ms
         FROM valid GROUP BY mmsi, event_ms
         """

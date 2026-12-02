@@ -132,3 +132,23 @@ def test_ideal_watermark_drops_less_with_a_longer_delay(cfg: Config,
         create_truth(con, cfg, stream_files["heavy"], watermark_s=delay)
         late.append(con.execute("SELECT count(*) FROM ideal_valid WHERE late_w1").fetchone()[0])
     assert late == sorted(late, reverse=True) and late[0] > 0 and late[-1] == 0
+
+
+def test_w1_keeps_a_null_of_the_first_copy(cfg: Config, streams: dict[str, pa.Table],
+                                           tmp_path: Path) -> None:
+    """Two different reports with one key: the first one's missing speed must stay missing.
+
+    DuckDB's arg_min skips NULL arguments and would take the speed of the second report;
+    both engines keep the first report as it is (19 such keys in the real 2-hour slice).
+    """
+    import pyarrow.parquet as pq
+
+    base = next(r for r in streams["none"].to_pylist() if is_valid(cfg, r))
+    first = {**base, "msg_id": 1, "source_row": 1, "sog": None, "cog": None}
+    second = {**base, "msg_id": 2, "source_row": 2, "sog": 7.5, "cog": 90.0}
+    path = tmp_path / "two.parquet"
+    pq.write_table(pa.Table.from_pylist([second, first], schema=streams["none"].schema), path)
+    con = duckdb.connect()
+    create_truth(con, cfg, path)
+    assert con.execute("SELECT msg_id, source_row, sog, cog FROM truth_w1").fetchall() == [
+        (1, 1, None, None)]
