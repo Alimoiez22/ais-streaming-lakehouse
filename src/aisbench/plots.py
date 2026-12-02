@@ -121,7 +121,7 @@ def late_messages(summary: list[dict[str, Any]]) -> None:
         ax.set_title(f"disorder: {d}")
         ax.set_xlabel("watermark delay (event-time s)")
     axes[0][0].set_ylabel("valid messages not counted in W2 (%)")
-    axes[0][-1].legend(loc="upper right")
+    axes[0][0].legend(loc="upper right")
     fig.suptitle("Late messages left out of the 5-minute windows", x=0.01, ha="left",
                  fontweight="bold")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95))

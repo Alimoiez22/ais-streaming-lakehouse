@@ -1,0 +1,15 @@
+{
+  "topic": "main-spark-none-large-x20-r2",
+  "stream": "none.parquet",
+  "speed": 20.0,
+  "messages": 1362895,
+  "start_wall_epoch_s": 1796177428.0899837,
+  "scheduled_length_s": 359.95,
+  "replay_length_s": 359.9507750039993,
+  "flush_sent_at_s": 359.9528152139992,
+  "mean_rate_msgs_per_s": 3786.337173422831,
+  "producer_lag_p50_s": 0.0005492009997283276,
+  "producer_lag_p99_s": 0.001342957699724394,
+  "producer_lag_max_s": 0.00346575700024232,
+  "delivery_errors": 0
+}

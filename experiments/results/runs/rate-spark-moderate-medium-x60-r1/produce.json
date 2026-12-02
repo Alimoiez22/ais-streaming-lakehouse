@@ -1,0 +1,15 @@
+{
+  "topic": "rate-spark-moderate-medium-x60-r1",
+  "stream": "moderate.parquet",
+  "speed": 60.0,
+  "messages": 1376537,
+  "start_wall_epoch_s": 1796192972.4593472,
+  "scheduled_length_s": 122.56705000000001,
+  "replay_length_s": 122.56722037599684,
+  "flush_sent_at_s": 122.5687196689978,
+  "mean_rate_msgs_per_s": 11230.873930054275,
+  "producer_lag_p50_s": 0.00028354366465066505,
+  "producer_lag_p99_s": 0.0009309507320477907,
+  "producer_lag_max_s": 0.003571750331076373,
+  "delivery_errors": 0
+}

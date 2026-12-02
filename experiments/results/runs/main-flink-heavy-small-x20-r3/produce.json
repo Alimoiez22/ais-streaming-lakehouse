@@ -1,0 +1,15 @@
+{
+  "topic": "main-flink-heavy-small-x20-r3",
+  "stream": "heavy.parquet",
+  "speed": 20.0,
+  "messages": 1376627,
+  "start_wall_epoch_s": 1796189649.5179229,
+  "scheduled_length_s": 401.8775,
+  "replay_length_s": 401.8778645279999,
+  "flush_sent_at_s": 401.88014753899915,
+  "mean_rate_msgs_per_s": 3425.486003357835,
+  "producer_lag_p50_s": 0.00021870800046741579,
+  "producer_lag_p99_s": 0.0005552888407987669,
+  "producer_lag_max_s": 0.002856898000027641,
+  "delivery_errors": 0
+}

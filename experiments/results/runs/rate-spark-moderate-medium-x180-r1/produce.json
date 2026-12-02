@@ -1,0 +1,15 @@
+{
+  "topic": "rate-spark-moderate-medium-x180-r1",
+  "stream": "moderate.parquet",
+  "speed": 180.0,
+  "messages": 1376537,
+  "start_wall_epoch_s": 1796193364.3940105,
+  "scheduled_length_s": 40.85568333333333,
+  "replay_length_s": 40.85601010100072,
+  "flush_sent_at_s": 40.85730231600246,
+  "mean_rate_msgs_per_s": 33692.39915001595,
+  "producer_lag_p50_s": 0.000265149558337896,
+  "producer_lag_p99_s": 0.0009325522321316271,
+  "producer_lag_max_s": 0.0053191426663641295,
+  "delivery_errors": 0
+}

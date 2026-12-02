@@ -1,0 +1,15 @@
+{
+  "topic": "failure-flink-moderate-medium-x20-r2",
+  "stream": "moderate.parquet",
+  "speed": 20.0,
+  "messages": 1376537,
+  "start_wall_epoch_s": 1796196110.625922,
+  "scheduled_length_s": 367.70115,
+  "replay_length_s": 367.7014275390029,
+  "flush_sent_at_s": 367.7026336909985,
+  "mean_rate_msgs_per_s": 3743.627021556743,
+  "producer_lag_p50_s": 0.00031657500221626833,
+  "producer_lag_p99_s": 0.000702385322125565,
+  "producer_lag_max_s": 0.003562492001208284,
+  "delivery_errors": 0
+}

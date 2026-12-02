@@ -1,0 +1,15 @@
+{
+  "topic": "rate-flink-moderate-medium-x60-r1",
+  "stream": "moderate.parquet",
+  "speed": 60.0,
+  "messages": 1376537,
+  "start_wall_epoch_s": 1796192766.998545,
+  "scheduled_length_s": 122.56705000000001,
+  "replay_length_s": 122.56745288199818,
+  "flush_sent_at_s": 122.56981513199935,
+  "mean_rate_msgs_per_s": 11230.852625494805,
+  "producer_lag_p50_s": 0.0002700223323088835,
+  "producer_lag_p99_s": 0.0009348003720759845,
+  "producer_lag_max_s": 0.00413801433145089,
+  "delivery_errors": 0
+}

@@ -1,0 +1,40 @@
+26/12/02 06:48:52 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/02 06:48:52 INFO SecurityManager: Changing view acls to: spark
+26/12/02 06:48:52 INFO SecurityManager: Changing modify acls to: spark
+26/12/02 06:48:52 INFO SecurityManager: Changing view acls groups to: spark
+26/12/02 06:48:52 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/02 06:48:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/02 06:48:52 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/02 06:48:52 INFO Executor: Starting executor ID driver on host b2dd7946b201
+26/12/02 06:48:52 INFO Executor: Running Spark version 4.3.0
+26/12/02 06:48:52 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/02 06:48:52 INFO Executor: Java version 17.0.21.1+2
+26/12/02 06:48:52 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/02 06:48:52 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@400bc4cb for default.
+26/12/02 06:48:52 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34057.
+26/12/02 06:48:52 INFO NettyBlockTransferService: Server created on b2dd7946b201:34057
+26/12/02 06:48:52 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/02 06:48:52 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, b2dd7946b201, 34057, None)
+26/12/02 06:48:52 INFO BlockManagerMasterEndpoint: Registering block manager b2dd7946b201:34057 with 1048.8 MiB RAM, BlockManagerId(driver, b2dd7946b201, 34057, None)
+26/12/02 06:48:52 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, b2dd7946b201, 34057, None)
+26/12/02 06:48:52 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, b2dd7946b201, 34057, None)
+26/12/02 06:48:55 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 06:48:56 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 06:48:56 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 06:48:56 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 06:48:56 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 06:48:56 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 06:49:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5060 milliseconds
+26/12/02 06:49:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8495 milliseconds
+26/12/02 06:49:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9383 milliseconds
+26/12/02 06:49:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12172 milliseconds
+26/12/02 06:49:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12987 milliseconds
+26/12/02 06:49:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12921 milliseconds
+26/12/02 06:49:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 21747 milliseconds
+26/12/02 06:50:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 19219 milliseconds
+26/12/02 06:50:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 19259 milliseconds
+26/12/02 06:50:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 20490 milliseconds
+26/12/02 06:50:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 15285 milliseconds
+26/12/02 06:50:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7283 milliseconds
+26/12/02 06:50:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6619 milliseconds
+26/12/02 06:50:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 23456 milliseconds

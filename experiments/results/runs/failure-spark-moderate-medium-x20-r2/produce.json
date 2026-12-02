@@ -1,0 +1,15 @@
+{
+  "topic": "failure-spark-moderate-medium-x20-r2",
+  "stream": "moderate.parquet",
+  "speed": 20.0,
+  "messages": 1376537,
+  "start_wall_epoch_s": 1796196563.7525783,
+  "scheduled_length_s": 367.70115,
+  "replay_length_s": 367.70135785800085,
+  "flush_sent_at_s": 367.7298263709963,
+  "mean_rate_msgs_per_s": 3743.6277309903,
+  "producer_lag_p50_s": 0.000348162000591401,
+  "producer_lag_p99_s": 0.000844520757556211,
+  "producer_lag_max_s": 0.004080333001923009,
+  "delivery_errors": 0
+}

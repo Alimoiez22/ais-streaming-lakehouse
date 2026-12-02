@@ -1,0 +1,15 @@
+{
+  "topic": "main-spark-heavy-medium-x20-r3",
+  "stream": "heavy.parquet",
+  "speed": 20.0,
+  "messages": 1376627,
+  "start_wall_epoch_s": 1796191164.605332,
+  "scheduled_length_s": 401.8775,
+  "replay_length_s": 401.8778205739982,
+  "flush_sent_at_s": 401.8789980509973,
+  "mean_rate_msgs_per_s": 3425.4863780085625,
+  "producer_lag_p50_s": 0.00022855699717183597,
+  "producer_lag_p99_s": 0.0006847619579376211,
+  "producer_lag_max_s": 0.0025789299965310875,
+  "delivery_errors": 0
+}

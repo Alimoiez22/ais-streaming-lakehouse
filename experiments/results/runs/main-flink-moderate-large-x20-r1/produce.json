@@ -1,0 +1,15 @@
+{
+  "topic": "main-flink-moderate-large-x20-r1",
+  "stream": "moderate.parquet",
+  "speed": 20.0,
+  "messages": 1376537,
+  "start_wall_epoch_s": 1796170981.3534322,
+  "scheduled_length_s": 367.70115,
+  "replay_length_s": 367.7013927810003,
+  "flush_sent_at_s": 367.70319273400037,
+  "mean_rate_msgs_per_s": 3743.627375433558,
+  "producer_lag_p50_s": 0.0003183969998641345,
+  "producer_lag_p99_s": 0.0007230271200822359,
+  "producer_lag_max_s": 0.0024582290003252183,
+  "delivery_errors": 0
+}

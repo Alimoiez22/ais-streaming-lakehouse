@@ -1,0 +1,15 @@
+{
+  "topic": "main-flink-heavy-large-x20-r2",
+  "stream": "heavy.parquet",
+  "speed": 20.0,
+  "messages": 1376627,
+  "start_wall_epoch_s": 1796182879.5101054,
+  "scheduled_length_s": 401.8775,
+  "replay_length_s": 401.8779700919986,
+  "flush_sent_at_s": 401.8807672660005,
+  "mean_rate_msgs_per_s": 3425.4851035623083,
+  "producer_lag_p50_s": 0.00022632100080954842,
+  "producer_lag_p99_s": 0.0005872007588124007,
+  "producer_lag_max_s": 0.0013197529995636614,
+  "delivery_errors": 0
+}

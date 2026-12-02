@@ -1,0 +1,40 @@
+26/12/02 05:58:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/02 05:58:58 INFO Utils: Successfully started service 'sparkDriver' on port 34517.
+26/12/02 05:58:58 INFO SparkEnv: Registering MapOutputTracker
+26/12/02 05:58:58 INFO SparkEnv: Registering BlockManagerMaster
+26/12/02 05:58:59 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/02 05:58:59 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/02 05:58:59 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/02 05:58:59 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-3f524c99-3413-4b7b-b3d2-7c1bb48fcd83
+26/12/02 05:58:59 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/02 05:58:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/02 05:58:59 INFO ResourceProfile: Limiting resource is cpu
+26/12/02 05:58:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/02 05:58:59 INFO SecurityManager: Changing view acls to: spark
+26/12/02 05:58:59 INFO SecurityManager: Changing modify acls to: spark
+26/12/02 05:58:59 INFO SecurityManager: Changing view acls groups to: spark
+26/12/02 05:58:59 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/02 05:58:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/02 05:58:59 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/02 05:58:59 INFO Executor: Starting executor ID driver on host c77e3a466850
+26/12/02 05:58:59 INFO Executor: Running Spark version 4.3.0
+26/12/02 05:58:59 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/02 05:58:59 INFO Executor: Java version 17.0.21.1+2
+26/12/02 05:58:59 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/02 05:58:59 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@400bc4cb for default.
+26/12/02 05:58:59 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43617.
+26/12/02 05:58:59 INFO NettyBlockTransferService: Server created on c77e3a466850:43617
+26/12/02 05:58:59 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/02 05:58:59 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, c77e3a466850, 43617, None)
+26/12/02 05:58:59 INFO BlockManagerMasterEndpoint: Registering block manager c77e3a466850:43617 with 1048.8 MiB RAM, BlockManagerId(driver, c77e3a466850, 43617, None)
+26/12/02 05:58:59 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, c77e3a466850, 43617, None)
+26/12/02 05:58:59 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, c77e3a466850, 43617, None)
+26/12/02 05:59:02 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 05:59:03 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 05:59:03 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 05:59:03 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 05:59:03 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 05:59:03 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 05:59:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5803 milliseconds
+26/12/02 05:59:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5677 milliseconds
+26/12/02 05:59:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5374 milliseconds

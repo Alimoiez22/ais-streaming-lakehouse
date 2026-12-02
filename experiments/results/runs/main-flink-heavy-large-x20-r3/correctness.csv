@@ -1,0 +1,4 @@
+engine,workload,watermark_s,committed_files,uncommitted_files,truth_rows,output_rows,exact,mismatch,missing,extra,duplicate_rows,exact_share,ideal_rows,ideal_late_msgs,latency_rows,latency_rows_closed_by_watermark,latency_raw_p50_s,latency_raw_p95_s,latency_raw_p99_s,latency_excess_p50_s,latency_excess_p95_s,latency_excess_p99_s,latency_excess_max_s,truth_msgs,output_msgs,ideal_msgs,ideal_exact
+flink,w1,300,142,0,777330,769526,763372,6154,7804,0,0,0.9820436622798554,769376,24466,763372,724946,18.379,26.524,57.76,2.845,4.892,4.914,4.928,,,,
+flink,w2,300,46,0,49406,49377,41336,8041,29,0,0,0.8366595150386593,,10946,41336,37195,20.104,47.411,63.131,4.829,4.914,4.928,4.928,1265682,1254911,1254736,41242
+flink,w3,300,98,0,2399,2399,2399,0,0,0,0,1.0,,,2399,165,43.337,106.267,110.285,2.842,4.975,5.17,5.277,1265682,1265682,,

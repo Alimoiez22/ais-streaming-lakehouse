@@ -1,0 +1,4 @@
+engine,workload,watermark_s,committed_files,uncommitted_files,truth_rows,output_rows,exact,mismatch,missing,extra,duplicate_rows,exact_share,ideal_rows,ideal_late_msgs,truth_msgs,output_msgs,ideal_msgs,ideal_exact
+spark,w1,60,144,0,777330,777299,777265,34,31,0,0,0.9999163804304478,774944,7996,,,,
+spark,w2,60,48,0,49406,49406,49343,63,0,0,0,0.9987248512326438,,1834,1265537,1265474,1263703,47687
+spark,w3,60,96,0,2399,2399,2399,0,0,0,0,1.0,,,1265537,1265537,,

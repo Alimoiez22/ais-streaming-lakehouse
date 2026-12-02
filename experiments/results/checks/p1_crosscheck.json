@@ -1,0 +1,9 @@
+{
+ "p1_rows_in_window": 777323,
+ "w1_truth_rows": 777330,
+ "keys_in_both": 777323,
+ "keys_in_both_same_source_row": 777323,
+ "keys_in_both_same_position": 777323,
+ "only_in_w1_truth": 7,
+ "only_in_p1": 0
+}

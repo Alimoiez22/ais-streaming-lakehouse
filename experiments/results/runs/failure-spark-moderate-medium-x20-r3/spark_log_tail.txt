@@ -1,0 +1,40 @@
+26/12/02 07:48:20 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cd6f5d2b-dcd7-4f26-9a2c-a7e60ef1eb8b
+26/12/02 07:48:20 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/02 07:48:20 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/02 07:48:20 INFO ResourceProfile: Limiting resource is cpu
+26/12/02 07:48:20 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/02 07:48:20 INFO SecurityManager: Changing view acls to: spark
+26/12/02 07:48:20 INFO SecurityManager: Changing modify acls to: spark
+26/12/02 07:48:20 INFO SecurityManager: Changing view acls groups to: spark
+26/12/02 07:48:20 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/02 07:48:20 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/02 07:48:20 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/02 07:48:20 INFO Executor: Starting executor ID driver on host 69ea3c6a6951
+26/12/02 07:48:20 INFO Executor: Running Spark version 4.3.0
+26/12/02 07:48:20 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/02 07:48:20 INFO Executor: Java version 17.0.21.1+2
+26/12/02 07:48:20 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/02 07:48:20 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@7a5a8d86 for default.
+26/12/02 07:48:20 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44987.
+26/12/02 07:48:20 INFO NettyBlockTransferService: Server created on 69ea3c6a6951:44987
+26/12/02 07:48:20 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/02 07:48:20 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 69ea3c6a6951, 44987, None)
+26/12/02 07:48:20 INFO BlockManagerMasterEndpoint: Registering block manager 69ea3c6a6951:44987 with 1048.8 MiB RAM, BlockManagerId(driver, 69ea3c6a6951, 44987, None)
+26/12/02 07:48:20 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 69ea3c6a6951, 44987, None)
+26/12/02 07:48:20 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 69ea3c6a6951, 44987, None)
+26/12/02 07:48:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 07:48:24 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 07:48:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 07:48:24 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 07:48:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/02 07:48:25 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/02 07:48:32 WARN HDFSBackedStateStoreProvider StateStoreProviderId[ storeId=StateStoreId[ operatorId=0, partitionId=1, storeName=default ], queryRunId=dd5cdc60-f13e-4526-91ee-5364336fe345 ]: The state for version 35 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+26/12/02 07:48:32 WARN HDFSBackedStateStoreProvider StateStoreProviderId[ storeId=StateStoreId[ operatorId=0, partitionId=0, storeName=default ], queryRunId=dd5cdc60-f13e-4526-91ee-5364336fe345 ]: The state for version 35 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+26/12/02 07:48:34 WARN HDFSBackedStateStoreProvider StateStoreProviderId[ storeId=StateStoreId[ operatorId=0, partitionId=0, storeName=default ], queryRunId=d0b74c53-c9d7-4051-98d5-e3014f5f16e6 ]: The state for version 35 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+26/12/02 07:48:34 WARN HDFSBackedStateStoreProvider StateStoreProviderId[ storeId=StateStoreId[ operatorId=0, partitionId=1, storeName=default ], queryRunId=d0b74c53-c9d7-4051-98d5-e3014f5f16e6 ]: The state for version 35 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+26/12/02 07:48:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9632 milliseconds
+26/12/02 07:48:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9712 milliseconds
+26/12/02 07:48:37 WARN HDFSBackedStateStoreProvider StateStoreProviderId[ storeId=StateStoreId[ operatorId=0, partitionId=0, storeName=default ], queryRunId=8cbb307e-7842-42a9-b777-600844b73e4e ]: The state for version 35 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+26/12/02 07:48:37 WARN HDFSBackedStateStoreProvider StateStoreProviderId[ storeId=StateStoreId[ operatorId=0, partitionId=1, storeName=default ], queryRunId=8cbb307e-7842-42a9-b777-600844b73e4e ]: The state for version 35 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+26/12/02 07:48:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12971 milliseconds
+26/12/02 07:48:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5587 milliseconds

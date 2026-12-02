@@ -1,0 +1,15 @@
+{
+  "topic": "rate-flink-moderate-medium-x180-r3",
+  "stream": "moderate.parquet",
+  "speed": 180.0,
+  "messages": 1376537,
+  "start_wall_epoch_s": 1796194824.6428504,
+  "scheduled_length_s": 40.85568333333333,
+  "replay_length_s": 40.85587227100041,
+  "flush_sent_at_s": 40.85699485800069,
+  "mean_rate_msgs_per_s": 33692.512813563626,
+  "producer_lag_p50_s": 0.00026114122188403144,
+  "producer_lag_p99_s": 0.0030089540706992155,
+  "producer_lag_max_s": 0.008724656777319595,
+  "delivery_errors": 0
+}

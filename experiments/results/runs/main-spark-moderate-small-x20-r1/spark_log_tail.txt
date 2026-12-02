@@ -1,0 +1,40 @@
+26/12/01 23:57:01 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 23:57:01 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 23:57:01 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 23:57:01 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-13effd30-0ad6-4b1f-a516-f263660c0373
+26/12/01 23:57:01 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 23:57:01 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 23:57:01 INFO ResourceProfile: Limiting resource is cpu
+26/12/01 23:57:01 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 23:57:01 INFO SecurityManager: Changing view acls to: spark
+26/12/01 23:57:01 INFO SecurityManager: Changing modify acls to: spark
+26/12/01 23:57:01 INFO SecurityManager: Changing view acls groups to: spark
+26/12/01 23:57:01 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/01 23:57:01 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 23:57:01 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/01 23:57:01 INFO Executor: Starting executor ID driver on host df0cf6718e5d
+26/12/01 23:57:01 INFO Executor: Running Spark version 4.3.0
+26/12/01 23:57:01 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/01 23:57:01 INFO Executor: Java version 17.0.21.1+2
+26/12/01 23:57:01 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/01 23:57:01 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@c5f84d7 for default.
+26/12/01 23:57:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39977.
+26/12/01 23:57:01 INFO NettyBlockTransferService: Server created on df0cf6718e5d:39977
+26/12/01 23:57:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 23:57:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, df0cf6718e5d, 39977, None)
+26/12/01 23:57:01 INFO BlockManagerMasterEndpoint: Registering block manager df0cf6718e5d:39977 with 1048.8 MiB RAM, BlockManagerId(driver, df0cf6718e5d, 39977, None)
+26/12/01 23:57:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, df0cf6718e5d, 39977, None)
+26/12/01 23:57:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, df0cf6718e5d, 39977, None)
+26/12/01 23:57:05 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/01 23:57:05 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/01 23:57:05 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/01 23:57:05 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/01 23:57:06 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/01 23:57:06 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/01 23:57:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5090 milliseconds
+26/12/01 23:57:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5670 milliseconds
+26/12/01 23:57:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5108 milliseconds
+26/12/01 23:57:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5636 milliseconds
+26/12/02 00:02:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5217 milliseconds
+26/12/02 00:02:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6470 milliseconds
+26/12/02 00:02:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6186 milliseconds

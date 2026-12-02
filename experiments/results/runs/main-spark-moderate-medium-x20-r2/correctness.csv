@@ -1,0 +1,4 @@
+engine,workload,watermark_s,committed_files,uncommitted_files,truth_rows,output_rows,exact,mismatch,missing,extra,duplicate_rows,exact_share,ideal_rows,ideal_late_msgs,latency_rows,latency_rows_closed_by_watermark,latency_raw_p50_s,latency_raw_p95_s,latency_raw_p99_s,latency_excess_p50_s,latency_excess_p95_s,latency_excess_p99_s,latency_excess_max_s,truth_msgs,output_msgs,ideal_msgs,ideal_exact
+spark,w1,60,144,0,777330,777308,777272,36,22,0,0,0.9999253856148611,774944,7996,777272,764582,13.582,16.647,18.782,9.182,11.637,11.888,11.989,,,,
+spark,w2,60,48,0,49406,49406,49396,10,0,0,0,0.999797595433753,,1834,49396,47331,13.312,21.957,26.057,9.207,9.919,10.335,10.335,1265537,1265527,1263703,47687
+spark,w3,60,95,0,2399,2399,2399,0,0,0,0,1.0,,,2399,175,17.803,100.893,103.205,8.675,10.628,10.918,11.031,1265537,1265537,,
