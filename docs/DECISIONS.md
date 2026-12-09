@@ -94,11 +94,11 @@
 ---
 
 ADR-005 onwards were proposed by Claude (AI assistant) while building on 2026-12-02, with the
-author away. **Status of each: proposed, the author must review and may overturn it.**
+author away. **Status of each: proposed at first; on 2026-12-09 the author accepted them as a batch on Claude's recommendation, without an item-by-item review, and may still overturn any of them.**
 
 ## ADR-005: A reduced experiment matrix, with all three workloads in one job
 
-- **Date:** 2026-12-02 · **Status:** proposed (author to review). Supersedes the run length of ADR-003.
+- **Date:** 2026-12-02 · **Status:** accepted as a batch by the author on 2026-12-09, on Claude's recommendation ("Do it all the things Make all FInal steps Finished everything"); not reviewed item by item. Supersedes the run length of ADR-003.
 - **Context.** ADR-003 estimated about 8 days of machine time for the full matrix and asked for a
   reduced design at M7.
 - **Decision.** (a) One run executes W1, W2 and W3 together, reading the same topic, so the
@@ -119,7 +119,7 @@ author away. **Status of each: proposed, the author must review and may overturn
 
 ## ADR-006: W4 (geofence events) is not built in this version
 
-- **Date:** 2026-12-02 · **Status:** proposed (author to review). ADR-004 stays the plan for W4.
+- **Date:** 2026-12-02 · **Status:** accepted as a batch by the author on 2026-12-09, on Claude's recommendation ("Do it all the things Make all FInal steps Finished everything"); not reviewed item by item. ADR-004 stays the plan for W4.
 - **Context.** Enter and exit events need, for every report, the zone of the vessel's previous
   report in event-time order. Flink SQL can express this (`LAG` over an event-time `OVER`
   window). Spark Structured Streaming has no ordered window function on a stream; it would need
@@ -133,7 +133,7 @@ author away. **Status of each: proposed, the author must review and may overturn
 
 ## ADR-007: The end-of-input marker is a valid report
 
-- **Date:** 2026-12-02 · **Status:** proposed (author to review).
+- **Date:** 2026-12-02 · **Status:** accepted as a batch by the author on 2026-12-09, on Claude's recommendation ("Do it all the things Make all FInal steps Finished everything"); not reviewed item by item.
 - **Context.** Windows close only when the watermark passes them, so the last windows of a
   finite replay never close without a final push. The first marker was an invalid report
   (MMSI 0). Flink closed everything; Spark closed nothing after the marker: its W3 sink stayed
@@ -149,7 +149,7 @@ author away. **Status of each: proposed, the author must review and may overturn
 
 ## ADR-008: Visibility is measured by a watcher, and latency is reported in two forms
 
-- **Date:** 2026-12-02 · **Status:** proposed (author to review).
+- **Date:** 2026-12-02 · **Status:** accepted as a batch by the author on 2026-12-09, on Claude's recommendation ("Do it all the things Make all FInal steps Finished everything"); not reviewed item by item.
 - **Decision.** A separate process polls the sink folder every 0.2 s and records when a file
   becomes visible to a correct reader: the rename of a Flink part file, or the appearance of
   the Spark metadata log entry that lists the file. Latency of an output row is that time minus
@@ -165,7 +165,7 @@ author away. **Status of each: proposed, the author must review and may overturn
 
 ## ADR-009: Spark runs in local mode in one container
 
-- **Date:** 2026-12-02 · **Status:** proposed (author to review).
+- **Date:** 2026-12-02 · **Status:** accepted as a batch by the author on 2026-12-09, on Claude's recommendation ("Do it all the things Make all FInal steps Finished everything"); not reviewed item by item.
 - **Decision.** Spark runs driver and executor in one JVM (`local[2]`) in a container with
   2.5 CPUs and 3072 MB. Flink runs a job manager (0.5 CPU, 1024 MB) and a task manager
   (2 CPUs, 2048 MB). The totals are equal and are checked by `aisbench check-fairness`.
@@ -176,7 +176,7 @@ author away. **Status of each: proposed, the author must review and may overturn
 
 ## ADR-010: Injected disorder
 
-- **Date:** 2026-12-02 · **Status:** proposed (author to review).
+- **Date:** 2026-12-02 · **Status:** accepted as a batch by the author on 2026-12-09, on Claude's recommendation ("Do it all the things Make all FInal steps Finished everything"); not reviewed item by item.
 - **Decision.** Delays are in event-time seconds. *moderate*: 10% of messages delayed by an
   exponential delay with mean 30 s; *heavy*: 30% delayed, mean 120 s; both capped at 900 s. 1%
   of messages get a second copy that arrives later. *none*: file order, no copies. Watermark
