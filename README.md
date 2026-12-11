@@ -1,5 +1,7 @@
 # AIS Streaming Lakehouse
 
+**[Project report (PDF)](report/Project_Report.pdf)** · [read it on GitHub](report/Project_Report.md)
+
 [![CI](https://github.com/Alimoiez22/ais-streaming-lakehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/Alimoiez22/ais-streaming-lakehouse/actions/workflows/ci.yml)
 
 **Apache Flink and Spark Structured Streaming on late, out-of-order and duplicated ship
